@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a personal profile card.">
+  <title>Profile Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<main class="page">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">P</span><span>profile<span class="brand-light">studio</span></span></a>
+    <span class="top-note">A LITTLE SPACE FOR YOU</span>
+  </header>
+
+  <section class="intro">
+    <p class="eyebrow">MAKE YOUR INTRODUCTION</p>
+    <h1>Your story.<br><span>Your profile.</span></h1>
+    <p class="intro-text">Add a few details and turn them into a clean, shareable profile card.</p>
+  </section>
+
+  <section class="workspace">
+    <form id="profile-form" class="form-panel" novalidate>
+      <div class="panel-heading">
+        <div><p class="eyebrow">STEP 01</p><h2>Your details</h2></div>
+        <span class="heading-symbol">✳</span>
+      </div>
+      <label for="name">Full name <span>*</span></label>
+      <input id="name" name="name" type="text" maxlength="80" placeholder="e.g. Alex Morgan" autocomplete="name" required>
+
+      <div class="label-row"><label for="bio">Short bio <span>*</span></label><span id="bio-count">0 / 300</span></div>
+      <textarea id="bio" name="bio" rows="5" maxlength="300" placeholder="A few words about you..." required></textarea>
+
+      <label for="image-url">Profile image URL <span>*</span></label>
+      <input id="image-url" name="image_url" type="url" placeholder="https://example.com/photo.jpg" required>
+      <p class="hint">Use an image address that begins with https://</p>
+
+      <button id="create-button" type="submit"><span>Create profile card</span><span aria-hidden="true">↗</span></button>
+      <p id="form-message" class="message" role="alert" aria-live="polite"></p>
+    </form>
+
+    <section class="preview-panel" aria-labelledby="preview-title">
+      <div class="preview-heading">
+        <div><p class="eyebrow">STEP 02</p><h2 id="preview-title">Your profile card</h2></div>
+        <span class="preview-status">LIVE PREVIEW</span>
+      </div>
+      <article id="profile-card" class="profile-card empty-card">
+        <div class="card-topline"><span>PROFILE / 001</span><span>✳</span></div>
+        <div class="empty-avatar">＋</div>
+        <p class="empty-title">Your card starts here</p>
+        <p class="empty-copy">Complete the form to reveal your profile.</p>
+        <div class="card-bottom"><span>PROFILE STUDIO</span><span>✦</span></div>
+      </article>
+      <p class="privacy-note">Your details are used to build this card in the current page. No account is needed.</p>
+    </section>
+  </section>
+  <footer><span>PROFILE STUDIO</span><span>Make a good first impression.</span></footer>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
